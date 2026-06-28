@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compare - GitHub User Explorer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/compare.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">GitHub User Explorer</a>
+    <nav>
+      <a href="index.html">Back to search</a>
+      <span id="rateLimitText">60 requests left</span>
+    </nav>
+  </header>
+
+  <main class="compare-main">
+    <h1>Compare two users</h1>
+
+    <div class="compare-form">
+      <input type="text" id="userAInput" placeholder="username 1, e.g. torvalds">
+      <span class="vs-text">vs</span>
+      <input type="text" id="userBInput" placeholder="username 2, e.g. gaearon">
+      <button id="compareBtn">Compare</button>
+    </div>
+
+    <p id="compareError" class="error-text" style="display:none;"></p>
+
+    <div id="resultsDiv" style="display:none;">
+      <div class="compare-grid">
+
+        <div class="user-card" id="cardA">
+          <p class="loading-text">loading...</p>
+        </div>
+
+        <div class="user-card" id="cardB">
+          <p class="loading-text">loading...</p>
+        </div>
+
+      </div>
+
+      <table id="statsTable" class="stats-table" style="display:none;">
+        <tbody></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script type="module" src="js/compare.js"></script>
+</body>
+</html>

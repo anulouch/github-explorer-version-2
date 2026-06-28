@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - GitHub User Explorer</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/profile.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="../index.html" class="logo">GitHub User Explorer</a>
+    <nav>
+      <a href="../compare.html">Compare Users</a>
+      <a href="../index.html">Back to search</a>
+      <span id="rateLimitText">60 requests left</span>
+    </nav>
+  </header>
+
+  <!-- shown while fetching -->
+  <div id="loadingDiv" class="state-box">
+    <p>Loading profile for <span id="loadingUsername"></span>...</p>
+    <div class="spinner"></div>
+  </div>
+
+  <!-- shown if user not found -->
+  <div id="notFoundDiv" class="state-box" style="display:none;">
+    <h2>User not found</h2>
+    <p>No GitHub account exists with that username. Check the spelling and try again.</p>
+    <a href="../index.html" class="back-btn">Back to search</a>
+  </div>
+
+  <!-- shown when GitHub rate limit hit -->
+  <div id="rateLimitDiv" class="state-box" style="display:none;">
+    <h2>Rate limit reached</h2>
+    <p>GitHub only allows 60 requests per hour without login. You've used them all for now.</p>
+    <p>Try again after: <strong id="resetTimeText">-</strong></p>
+    <a href="../index.html" class="back-btn">Back to search</a>
+  </div>
+
+  <!-- main profile content -->
+  <main id="profileMain" style="display:none;">
+
+    <section class="profile-header">
+      <img id="avatarImg" src="" alt="avatar" class="avatar">
+      <div class="profile-info">
+        <h1 id="nameText">-</h1>
+        <p id="loginText" class="username-text">@username</p>
+        <p id="bioText" class="bio-text"></p>
+        <p id="locationText" class="location-text"></p>
+
+        <div class="stats-row">
+          <div><strong id="followersCount">0</strong> followers</div>
+          <div><strong id="followingCount">0</strong> following</div>
+          <div><strong id="reposCount">0</strong> repos</div>
+        </div>
+
+        <a id="githubLink" href="#" target="_blank">View on GitHub</a>
+      </div>
+    </section>
+
+    <section class="lang-section">
+      <h3>Languages used</h3>
+      <div id="langBar" class="lang-bar"></div>
+      <div id="langList" class="lang-list"></div>
+    </section>
+
+    <section class="repo-section">
+      <div class="repo-toolbar">
+        <h3>Repositories (<span id="repoCountText">0</span>)</h3>
+        <input type="text" id="repoFilterInput" placeholder="filter repos...">
+        <select id="sortSelect">
+          <option value="stars">Most stars</option>
+          <option value="updated">Recently updated</option>
+          <option value="name">Name (A-Z)</option>
+        </select>
+      </div>
+
+      <div id="repoListDiv" class="repo-list"></div>
+      <p id="noReposText" style="display:none;">No repos match that filter.</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    Made for college project — uses GitHub REST API (unauthenticated, 60 req/hr limit)
+  </footer>
+
+  <script type="module" src="../js/profile.js"></script>
+</body>
+</html>

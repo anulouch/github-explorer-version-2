@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub User Explorer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">GitHub User Explorer</a>
+    <nav>
+      <a href="compare.html">Compare Users</a>
+      <span id="rateLimitText">60 requests left</span>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <h1 class="hero-title">
+      Explore any<br>
+      <span class="hero-accent">developer's</span> profile.
+    </h1>
+
+    <p class="hero-sub">
+      Search a GitHub username to instantly see their repos,
+      language breakdown, follower stats and more.
+    </p>
+
+    <form id="searchForm" class="search-form">
+      <div class="search-wrapper">
+        <span class="search-prefix">github.com /</span>
+        <input
+          type="text"
+          id="usernameInput"
+          placeholder="torvalds"
+          autocomplete="off"
+        >
+      </div>
+      <button type="submit">Search →</button>
+    </form>
+
+    <p id="searchErrorMsg" class="error-text" style="display:none;"></p>
+
+    <div id="recentBox" style="display:none;">
+      <p class="recent-label">— recent searches</p>
+      <div id="recentList"></div>
+    </div>
+  </section>
+
+  <!-- SCROLLING MARQUEE STRIP -->
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span>★ Stars</span>
+      <span>⑂ Forks</span>
+      <span>▦ Language Breakdown</span>
+      <span>↑ Sort by Updated</span>
+      <span>◎ Follower Stats</span>
+      <span>⌖ Compare Users</span>
+      <span>⧖ Rate Limit Aware</span>
+      <span>⊞ Session Cache</span>
+      <!-- duplicate for seamless loop -->
+      <span>★ Stars</span>
+      <span>⑂ Forks</span>
+      <span>▦ Language Breakdown</span>
+      <span>↑ Sort by Updated</span>
+      <span>◎ Follower Stats</span>
+      <span>⌖ Compare Users</span>
+      <span>⧖ Rate Limit Aware</span>
+      <span>⊞ Session Cache</span>
+    </div>
+  </div>
+
+  <!-- TRY THESE SECTION -->
+  <section class="try-section">
+    <h2 class="section-title">// try these</h2>
+    <p class="section-sub">Click a card to jump straight to their profile</p>
+
+    <div class="try-grid">
+      <div class="try-card" data-user="torvalds">
+        <div class="try-card-top">
+          <span class="try-handle">torvalds</span>
+          <span class="try-arrow">→</span>
+        </div>
+        <p class="try-desc">Creator of Linux & Git. One of the most starred devs on GitHub.</p>
+        <div class="try-tags">
+          <span class="tag">C</span>
+          <span class="tag">Linux</span>
+        </div>
+      </div>
+
+      <div class="try-card" data-user="gaearon">
+        <div class="try-card-top">
+          <span class="try-handle">gaearon</span>
+          <span class="try-arrow">→</span>
+        </div>
+        <p class="try-desc">Dan Abramov — co-creator of Redux and React hooks.</p>
+        <div class="try-tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">React</span>
+        </div>
+      </div>
+
+      <div class="try-card" data-user="sindresorhus">
+        <div class="try-card-top">
+          <span class="try-handle">sindresorhus</span>
+          <span class="try-arrow">→</span>
+        </div>
+        <p class="try-desc">1000+ npm packages. The most prolific open source contributor.</p>
+        <div class="try-tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">Node</span>
+        </div>
+      </div>
+
+      <div class="try-card" data-user="yyx990803">
+        <div class="try-card-top">
+          <span class="try-handle">yyx990803</span>
+          <span class="try-arrow">→</span>
+        </div>
+        <p class="try-desc">Evan You — created Vue.js and Vite. Indie open source legend.</p>
+        <div class="try-tags">
+          <span class="tag">TypeScript</span>
+          <span class="tag">Vue</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section class="features-section">
+    <h2 class="section-title">// what you get</h2>
+
+    <div class="features-grid">
+      <div class="feature-box">
+        <div class="feature-icon">◉</div>
+        <h3>Profile at a glance</h3>
+        <p>Avatar, bio, location, followers, following and total repos — all from one API call.</p>
+      </div>
+
+      <div class="feature-box">
+        <div class="feature-icon">▦</div>
+        <h3>Language breakdown</h3>
+        <p>We count repos per language across all 100 fetched repos and show a proportional bar.</p>
+      </div>
+
+      <div class="feature-box">
+        <div class="feature-icon">⊞</div>
+        <h3>Sort &amp; filter repos</h3>
+        <p>Sort by stars, last updated or name. Filter by typing — no extra API calls needed.</p>
+      </div>
+
+      <div class="feature-box">
+        <div class="feature-icon">⌖</div>
+        <h3>Compare two users</h3>
+        <p>Side-by-side comparison with a head-to-head stats table. Winner highlighted in green.</p>
+      </div>
+
+      <div class="feature-box">
+        <div class="feature-icon">⊡</div>
+        <h3>Session cache</h3>
+        <p>Revisit a profile within the same tab and we serve it from cache — zero extra requests.</p>
+      </div>
+
+      <div class="feature-box">
+        <div class="feature-icon">⧖</div>
+        <h3>Rate limit handling</h3>
+        <p>GitHub allows 60 req/hr. We detect 403s and show you exactly when the limit resets.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section">
+    <h2 class="section-title">// how it works</h2>
+
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="step-num">01</div>
+        <div class="step-text">
+          <strong>You search a username</strong>
+          <p>The form validates it, saves it to recent searches, and redirects to the profile page with the username in the URL as a query param.</p>
+        </div>
+      </div>
+
+      <div class="how-step">
+        <div class="step-num">02</div>
+        <div class="step-text">
+          <strong>Two API calls fire</strong>
+          <p><code>GET /users/{username}</code> for the profile and <code>GET /users/{username}/repos</code> for up to 100 repos. Response is cached for this tab.</p>
+        </div>
+      </div>
+
+      <div class="how-step">
+        <div class="step-num">03</div>
+        <div class="step-text">
+          <strong>Data gets rendered</strong>
+          <p>Profile header fills in, language counts are computed from repo data, and cards are built dynamically using <code>createElement</code>.</p>
+        </div>
+      </div>
+
+      <div class="how-step">
+        <div class="step-num">04</div>
+        <div class="step-text">
+          <strong>You sort, filter, explore</strong>
+          <p>Sorting and filtering re-render the list from the cached data — no new fetch needed. Or head to Compare to see two users side by side.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <script type="module" src="js/rateLimit.js"></script>
+  <script type="module" src="js/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+/* profile.css - profile page styles */
+
+#loadingUsername {
+  font-family: 'JetBrains Mono', monospace;
+  color: #c4b5fd;
+}
+
+/* profile header slides in from left */
+.profile-header {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 28px;
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+  animation: slideInLeft 0.35s ease;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* avatar: neo-brutalism hard shadow */
+.avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 0;
+  border: 3px solid #fff;
+  box-shadow: 6px 6px 0px #c4b5fd;
+  flex-shrink: 0;
+}
+
+.profile-info h1 {
+  margin: 0 0 4px 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.username-text {
+  color: #888;
+  font-family: 'JetBrains Mono', monospace;
+  margin: 0 0 10px 0;
+  font-size: 14px;
+}
+
+.bio-text {
+  color: #ccc;
+  max-width: 500px;
+  margin: 0 0 8px 0;
+  line-height: 1.5;
+}
+
+.location-text {
+  color: #777;
+  font-size: 14px;
+  margin: 0 0 16px 0;
+}
+
+/* stats row: each stat has a left border accent */
+.stats-row {
+  display: flex;
+  gap: 0;
+  margin-bottom: 18px;
+  font-size: 14px;
+  color: #aaa;
+}
+
+.stats-row div {
+  padding: 8px 18px 8px 14px;
+  border-left: 3px solid #333;
+}
+
+.stats-row div:first-child {
+  border-left-color: #c4b5fd;
+  padding-left: 0;
+  border-left: none;
+}
+
+.stats-row strong {
+  color: #fff;
+  font-size: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  display: block;
+  line-height: 1.1;
+}
+
+/* github link button */
+#githubLink {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #000;
+  background: #c4b5fd;
+  border: 2px solid #fff;
+  padding: 7px 16px;
+  border-radius: 0;
+  box-shadow: 3px 3px 0px #fff;
+  transition: box-shadow 0.1s, transform 0.1s;
+}
+
+#githubLink:hover {
+  box-shadow: 1px 1px 0px #fff;
+  transform: translate(2px, 2px);
+  text-decoration: none;
+}
+
+/* --- LANGUAGE SECTION --- */
+.lang-section {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 28px;
+  animation: slideInLeft 0.35s ease 0.1s both;
+}
+
+.lang-section h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #666;
+  margin-bottom: 12px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.lang-bar {
+  display: flex;
+  height: 12px;
+  border: 2px solid #fff;
+  overflow: hidden;
+  margin-bottom: 12px;
+  /* bar segments grow in from 0 width */
+  animation: growBar 0.6s ease 0.3s both;
+}
+
+/* width grows from 0 to full = gives a "filling up" effect */
+@keyframes growBar {
+  from { transform: scaleX(0); transform-origin: left; }
+  to   { transform: scaleX(1); transform-origin: left; }
+}
+
+.lang-bar div {
+  height: 100%;
+}
+
+.lang-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  color: #ccc;
+}
+
+.lang-list span.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 0; /* square dots - neo-brutalism */
+  margin-right: 5px;
+}
+
+/* --- REPO SECTION --- */
+.repo-section {
+  max-width: 900px;
+  margin: 30px auto 60px;
+  padding: 0 28px;
+}
+
+.repo-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  border-bottom: 2px solid #222;
+  padding-bottom: 14px;
+}
+
+.repo-toolbar h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  flex: 1;
+}
+
+#repoFilterInput {
+  width: 180px;
+}
+
+.repo-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+/* --- REPO CARD --- */
+/* neo-brutalism card: flat bg, thick border, hard offset shadow */
+.repo-card {
+  background-color: #111;
+  border: 2px solid #333;
+  border-radius: 0;
+  padding: 16px;
+  box-shadow: 4px 4px 0px #333;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+
+  /* cards fade + slide up when they appear */
+  animation: fadeSlideUp 0.3s ease both;
+}
+
+/* stagger each card slightly using nth-child */
+.repo-card:nth-child(1)  { animation-delay: 0.05s; }
+.repo-card:nth-child(2)  { animation-delay: 0.08s; }
+.repo-card:nth-child(3)  { animation-delay: 0.11s; }
+.repo-card:nth-child(4)  { animation-delay: 0.14s; }
+.repo-card:nth-child(5)  { animation-delay: 0.17s; }
+.repo-card:nth-child(6)  { animation-delay: 0.20s; }
+.repo-card:nth-child(n+7) { animation-delay: 0.22s; }
+
+/* card lifts on hover */
+.repo-card:hover {
+  border-color: #c4b5fd;
+  box-shadow: 6px 6px 0px #c4b5fd;
+  transform: translate(-2px, -2px);
+}
+
+.repo-card a.repo-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  color: #c4b5fd;
+  font-size: 14px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.repo-card a.repo-title:hover {
+  text-decoration: underline;
+}
+
+.repo-card p.repo-desc {
+  color: #999;
+  font-size: 13px;
+  margin: 0 0 12px 0;
+  line-height: 1.4;
+  min-height: 18px;
+}
+
+.repo-card .repo-meta {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  color: #666;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px solid #222;
+}
+
+.repo-meta .lang-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 0;
+  margin-right: 4px;
+}
+
+@media (max-width: 600px) {
+  .profile-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 16px;
+  }
+  .stats-row {
+    justify-content: center;
+  }
+  .stats-row div:first-child {
+    border-left: none;
+  }
+  .repo-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #repoFilterInput {
+    width: 100%;
+  }
+}

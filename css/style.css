@@ -1,0 +1,214 @@
+/* style.css - shared styles across all pages */
+/* neo-brutalism: thick borders, hard shadows, flat colors, no rounded corners */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: #0e0e0e;
+  color: #f0f0f0;
+}
+
+a {
+  color: #c4b5fd;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 28px;
+  background: #111;
+  border-bottom: 3px solid #fff;
+}
+
+.navbar .logo {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  color: #fff;
+  font-size: 17px;
+  letter-spacing: -0.5px;
+  transition: color 0.15s;
+}
+
+.navbar .logo:hover {
+  color: #c4b5fd;
+  text-decoration: none;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 14px;
+}
+
+.navbar nav a {
+  color: #ccc;
+  transition: color 0.15s;
+}
+
+.navbar nav a:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+#rateLimitText {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: #4ade80;
+  border: 1px solid #4ade80;
+  padding: 3px 8px;
+}
+
+/* --- FOOTER --- */
+.site-footer {
+  text-align: center;
+  padding: 18px;
+  font-size: 12px;
+  color: #555;
+  border-top: 2px solid #222;
+  margin-top: 60px;
+}
+
+/* --- BUTTONS --- */
+/* neo-brutalism button: flat color + hard offset shadow, no border-radius */
+button {
+  background-color: #c4b5fd;
+  color: #000;
+  border: 2px solid #fff;
+  padding: 10px 22px;
+  border-radius: 0;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 4px 4px 0px #fff;
+  transition: box-shadow 0.1s, transform 0.1s;
+}
+
+/* the button moves into its shadow on hover = feels like pressing down */
+button:hover {
+  box-shadow: 2px 2px 0px #fff;
+  transform: translate(2px, 2px);
+}
+
+button:active {
+  box-shadow: 0px 0px 0px #fff;
+  transform: translate(4px, 4px);
+}
+
+/* --- INPUTS --- */
+input[type="text"] {
+  background-color: #111;
+  border: 2px solid #fff;
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 0;
+  font-size: 15px;
+  font-family: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: #c4b5fd;
+  box-shadow: 3px 3px 0px #c4b5fd;
+}
+
+select {
+  background-color: #111;
+  border: 2px solid #fff;
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+select:focus {
+  outline: none;
+  border-color: #c4b5fd;
+}
+
+/* --- ERROR BOX --- */
+.error-text {
+  color: #ff6b6b;
+  background-color: #1a0a0a;
+  border: 2px solid #ff6b6b;
+  padding: 10px 14px;
+  border-radius: 0;
+  font-size: 14px;
+  box-shadow: 3px 3px 0px #ff6b6b;
+}
+
+/* --- SPINNER --- */
+.spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid #333;
+  border-top-color: #c4b5fd;
+  border-radius: 50%;
+  margin: 16px auto 0;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+/* --- STATE BOX (loading / error screens) --- */
+.state-box {
+  max-width: 500px;
+  margin: 80px auto;
+  text-align: center;
+  padding: 20px;
+
+  /* animate in when it appears */
+  animation: fadeSlideUp 0.3s ease;
+}
+
+/* simple fade + slide up - easy to explain in viva */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.state-box h2 {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+/* --- BACK BUTTON (state screens) --- */
+.back-btn {
+  display: inline-block;
+  margin-top: 18px;
+  border: 2px solid #c4b5fd;
+  padding: 8px 20px;
+  color: #c4b5fd;
+  border-radius: 0;
+  box-shadow: 3px 3px 0px #c4b5fd;
+  font-weight: 600;
+  transition: box-shadow 0.1s, transform 0.1s;
+}
+
+.back-btn:hover {
+  box-shadow: 1px 1px 0px #c4b5fd;
+  transform: translate(2px, 2px);
+  text-decoration: none;
+}
